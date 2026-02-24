@@ -1,4 +1,9 @@
-import { HeadContent, Scripts, createRootRoute } from '@tanstack/react-router'
+import * as React from 'react'
+import {
+  HeadContent,
+  Scripts,
+  createRootRouteWithContext,
+} from '@tanstack/react-router'
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
 import { TanStackDevtools } from '@tanstack/react-devtools'
 import {
@@ -8,11 +13,20 @@ import {
   useAuth,
 } from '@clerk/tanstack-react-start'
 import { ConvexProviderWithClerk } from 'convex/react-clerk'
+import type { ConvexReactClient } from 'convex/react'
+import type { ConvexQueryClient } from '@convex-dev/react-query'
+import type { QueryClient } from '@tanstack/react-query'
 
 import appCss from '../styles.css?url'
 import { convex } from '../convexClient'
 
-export const Route = createRootRoute({
+interface RootContext {
+  queryClient: QueryClient
+  convexClient: ConvexReactClient
+  convexQueryClient: ConvexQueryClient
+}
+
+export const Route = createRootRouteWithContext<RootContext>()({
   head: () => ({
     meta: [
       {
@@ -51,8 +65,15 @@ function RootDocument({ children }: { children: React.ReactNode }) {
                 Missing Clerk Publishable Key
               </h1>
               <p className="text-gray-600">
-                Set <code className="px-2 py-1 bg-gray-100 rounded">VITE_CLERK_PUBLISHABLE_KEY</code>{' '}
-                in <code className="px-2 py-1 bg-gray-100 rounded">.env.local</code> and restart the dev server.
+                Set{' '}
+                <code className="px-2 py-1 bg-gray-100 rounded">
+                  VITE_CLERK_PUBLISHABLE_KEY
+                </code>{' '}
+                in{' '}
+                <code className="px-2 py-1 bg-gray-100 rounded">
+                  .env.local
+                </code>{' '}
+                and restart the dev server.
               </p>
             </div>
           </div>
